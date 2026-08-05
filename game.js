@@ -334,6 +334,8 @@ function handleCorrectAnswer() {
   state.locked = true;
   document.querySelectorAll(".task-controls button, .task-controls input").forEach((element) => { element.disabled = true; });
   const word = getCurrentWord();
+  const questionHeading = document.querySelector("#question-heading");
+  if (questionHeading) questionHeading.textContent = word.word;
   state.score += 1;
   addDecoration();
   setFeedback(`✓ Верно! Слово «${word.word}» восстановлено.`, "success");
