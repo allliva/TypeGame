@@ -202,7 +202,7 @@ function renderQuestion() {
   const task = createElement("section", { className: "task-card" });
   const label = { choice: "Выбери потерянную букву", build: "Собери слово из букв", type: "Напиши слово целиком" }[state.mode];
   task.append(createElement("p", { className: "task-label", text: label }));
-  const heading = createElement("h2", { id: "question-heading", className: "task-word", text: state.mode === "build" ? "Собери слово" : missingWord(word), attributes: { tabindex: "-1" } });
+  const heading = createElement("h2", { id: "question-heading", className: "task-word", text: state.mode === "build" ? "Собери слово" : missingWord(word) });
   task.append(heading, createElement("p", { className: "meaning", text: word.hint }));
   const controls = createElement("div", { className: "task-controls" });
   task.append(controls);
@@ -214,7 +214,10 @@ function renderQuestion() {
   if (state.mode === "choice") renderChoiceMode(controls, word);
   if (state.mode === "build") renderBuildMode(controls, word);
   if (state.mode === "type") renderTypeMode(controls, word);
-  requestAnimationFrame(() => heading.focus());
+  requestAnimationFrame(() => {
+    const firstControl = document.querySelector(".task-controls button, .task-controls input");
+    if (firstControl) firstControl.focus();
+  });
 }
 
 function renderChoiceMode(container, word) {
