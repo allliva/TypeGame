@@ -74,7 +74,7 @@ function saveBestScore() {
 }
 
 function missingWord(word) {
-  return `${word.slice(0, word.missingIndex)}_${word.slice(word.missingIndex + 1)}`;
+  return `${word.word.slice(0, word.missingIndex)}_${word.word.slice(word.missingIndex + 1)}`;
 }
 
 function getCurrentWord() { return state.roundWords[state.currentIndex]; }
